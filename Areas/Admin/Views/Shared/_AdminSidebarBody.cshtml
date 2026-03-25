@@ -1,0 +1,36 @@
+@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+<div class="d-flex flex-column h-100">
+    <div class="mb-4">
+        <a class="sidebar-brand text-white text-decoration-none d-block" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Inventory</a>
+        <div class="sidebar-sub mt-1">Admin console</div>
+    </div>
+
+    <nav class="nav flex-column admin-nav-links gap-1 flex-grow-1">
+        <a class="nav-link @(ctrl.Equals("Dashboard", StringComparison.OrdinalIgnoreCase) ? "active" : null)"
+           asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+            Dashboard
+            <span class="nav-desc">Overview &amp; stats</span>
+        </a>
+        <a class="nav-link @(ctrl.Equals("Categories", StringComparison.OrdinalIgnoreCase) ? "active" : null)"
+           asp-area="Admin" asp-controller="Categories" asp-action="Index">
+            Categories
+            <span class="nav-desc">Organize catalog</span>
+        </a>
+        <a class="nav-link @(ctrl.Equals("Products", StringComparison.OrdinalIgnoreCase) ? "active" : null)"
+           asp-area="Admin" asp-controller="Products" asp-action="Index">
+            Products
+            <span class="nav-desc">Stock &amp; pricing</span>
+        </a>
+        <a class="nav-link @(ctrl.Equals("Orders", StringComparison.OrdinalIgnoreCase) ? "active" : null)"
+           asp-area="Admin" asp-controller="Orders" asp-action="Index">
+            Orders
+            <span class="nav-desc">Fulfillment</span>
+        </a>
+    </nav>
+
+    <div class="mt-auto pt-3 border-top border-secondary border-opacity-25">
+        <a class="btn btn-outline-light btn-sm w-100" asp-area="" asp-controller="Home" asp-action="Index">View storefront</a>
+    </div>
+</div>

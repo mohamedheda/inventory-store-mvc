@@ -1,0 +1,121 @@
+@model inventory.ViewModels.OrderDetailsVM
+
+@{
+    ViewData["Title"] = $"Order #{Model.Order.Id}";
+}
+
+<div class="invoice-print">
+    <div class="d-none d-print-block border-bottom pb-3 mb-4">
+        <div class="fw-bold fs-4">Invoice</div>
+        <div class="text-muted">Order #@Model.Order.Id</div>
+        <div class="small">Customer: @(Model.CustomerEmail ?? "—")</div>
+        <div class="small text-muted mt-1">@Model.Order.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</div>
+    </div>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1 d-print-none">Order #@Model.Order.Id</h1>
+        <p class="text-muted mb-0 small d-print-none">Line items and quantities for this order.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary d-print-none" onclick="window.print()">Print invoice</button>
+        <a class="btn btn-outline-secondary d-print-none" asp-area="Admin" asp-controller="Orders" asp-action="Index">Back to orders</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold mb-1">Customer</div>
+                <div class="fw-semibold">@(Model.CustomerEmail ?? "—")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold mb-1">Created</div>
+                <div class="fw-semibold">@Model.Order.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold mb-1">Status</div>
+                <div class="fw-semibold">@Model.Order.Status</div>
+                <form asp-area="Admin" asp-controller="Orders" asp-action="UpdateStatus" method="post" class="d-flex gap-2 mt-2 d-print-none">
+                    <input type="hidden" name="id" value="@Model.Order.Id" />
+                    <select name="status" class="form-select form-select-sm">
+                        <option value="Pending" selected="@(Model.Order.Status == inventory.Models.OrderStatus.Pending)">Pending</option>
+                        <option value="Paid" selected="@(Model.Order.Status == inventory.Models.OrderStatus.Paid)">Paid</option>
+                        <option value="Shipped" selected="@(Model.Order.Status == inventory.Models.OrderStatus.Shipped)">Shipped</option>
+                        <option value="Cancelled" selected="@(Model.Order.Status == inventory.Models.OrderStatus.Cancelled)">Cancelled</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white py-3 border-bottom">
+        <h2 class="h5 fw-bold mb-0">Shipping address</h2>
+    </div>
+    <div class="card-body">
+        <p class="mb-0 text-muted">@Model.ShippingAddressText</p>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3 border-bottom">
+        <h2 class="h5 fw-bold mb-0">Order items</h2>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Product</th>
+                    <th class="text-center" style="width: 100px;">Qty</th>
+                    <th class="text-end" style="width: 120px;">Unit price</th>
+                    <th class="text-end" style="width: 120px;">Line total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <span class="fw-semibold">@item.Name</span>
+                            <span class="text-muted small d-block">Product ID @item.ProductId</span>
+                        </td>
+                        <td class="text-center"><span class="badge bg-secondary rounded-pill">@item.Quantity</span></td>
+                        <td class="text-end">@item.UnitPrice.ToString("N2")</td>
+                        <td class="text-end fw-semibold">@item.LineTotal.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-body border-top bg-light">
+        <div class="row justify-content-end">
+            <div class="col-sm-5 col-md-4">
+                <div class="d-flex justify-content-between text-muted small mb-1">
+                    <span>Subtotal</span>
+                    <span>@Model.Order.SubtotalAmount.ToString("N2")</span>
+                </div>
+                <div class="d-flex justify-content-between text-muted small mb-1">
+                    <span>Tax</span>
+                    <span>@Model.Order.TaxAmount.ToString("N2")</span>
+                </div>
+                <div class="d-flex justify-content-between fw-bold fs-5 pt-2 border-top">
+                    <span>Total</span>
+                    <span>@Model.Order.TotalAmount.ToString("N2")</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,400 @@
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* --- Theme --- */
+:root {
+  --store-primary: #1e40af;
+  --store-primary-rgb: 30, 64, 175;
+  --store-accent: #0ea5e9;
+  --store-body-bg: #f1f5f9;
+  --store-footer-bg: #0f172a;
+  --bs-primary: var(--store-primary);
+  --bs-primary-rgb: var(--store-primary-rgb);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem rgba(30, 64, 175, 0.35);
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body.app-storefront {
+  margin-bottom: 0;
+  background-color: var(--store-body-bg);
+  background-image: linear-gradient(180deg, #f8fafc 0%, var(--store-body-bg) 48%, #e2e8f0 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.app-storefront > .container {
+  flex: 1 0 auto;
+}
+
+/* --- Navbar --- */
+.navbar-store {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 45%, #1d4ed8 100%) !important;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.15);
+}
+
+.navbar-store .navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.35rem;
+}
+
+.navbar-store .nav-link {
+  font-weight: 500;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 0.375rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navbar-store .nav-link:hover,
+.navbar-store .nav-link:focus {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff !important;
+}
+
+.navbar-store .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.navbar-store .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* --- Page sections (storefront) --- */
+.page-header {
+  margin-bottom: 1.75rem;
+}
+
+.page-header h1,
+.page-header h2,
+.page-header .page-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.admin-body .page-header h1,
+.admin-body .page-header h2 {
+  color: #0f172a;
+}
+
+.page-header .lead {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* --- Identity (Account) pages --- */
+/* Login/Register use a 2-column row (local + external); needs width, not a narrow card column. */
+.identity-page-account-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+@media (min-width: 1200px) {
+  .identity-page-account-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+.identity-page-account .row {
+  --bs-gutter-x: 1.75rem;
+}
+
+.identity-page .card {
+  border: none;
+  box-shadow: 0 10px 36px rgba(15, 23, 42, 0.1);
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+
+.identity-page .card-header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+}
+
+.identity-page h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.identity-page-account section > h1,
+.identity-page-account h1 {
+  white-space: normal;
+}
+
+.identity-page .form-control:focus {
+  border-color: rgba(30, 64, 175, 0.45);
+}
+
+.identity-page-wide .list-group-item {
+  border-color: #e2e8f0;
+}
+
+/* --- Landing --- */
+.landing-hero {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 38%, #0ea5e9 100%);
+  color: #fff;
+  padding: 3rem 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 20px 50px rgba(30, 64, 175, 0.25);
+}
+
+@media (min-width: 768px) {
+  .landing-hero {
+    padding: 4rem 3rem;
+  }
+}
+
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 100% 0%, rgba(255, 255, 255, 0.15), transparent 55%);
+  pointer-events: none;
+}
+
+.landing-hero .landing-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.landing-hero .lead {
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 36rem;
+}
+
+.landing-hero-visual {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.2);
+}
+
+.landing-hero-img {
+  max-height: min(360px, 45vh);
+  width: auto;
+  height: auto;
+}
+
+.landing-kicker {
+  letter-spacing: 0.12em;
+}
+
+.product-card-hover {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.product-card-hover:hover {
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12) !important;
+  transform: translateY(-3px);
+}
+
+.landing-stat {
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.landing-feature-card {
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  height: 100%;
+}
+
+.landing-feature-card:hover {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
+}
+
+.landing-feature-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+  color: var(--store-primary);
+}
+
+/* --- Footer --- */
+.site-footer {
+  background: var(--store-footer-bg);
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: auto;
+  padding: 2.5rem 0 2rem;
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-footer .footer-brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+/* --- Admin layout --- */
+body.admin-body {
+  margin: 0;
+  background: #eef2f7;
+  min-height: 100vh;
+}
+
+.admin-mobile-bar {
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-sidebar .sidebar-brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.admin-sidebar .sidebar-sub {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.8rem;
+}
+
+.admin-nav-links .nav-link {
+  color: rgba(255, 255, 255, 0.65);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav-links .nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-nav-links .nav-link.active {
+  color: #fff !important;
+  background: rgba(59, 130, 246, 0.35);
+}
+
+.admin-nav-links .nav-link .nav-desc {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 0.1rem;
+}
+
+.admin-nav-links .nav-link.active .nav-desc {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.admin-main-inner {
+  min-height: calc(100vh - 0px);
+}
+
+.admin-top-strip {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.85rem 0;
+}
+
+/* Offcanvas admin sidebar (mobile) */
+.offcanvas-admin .offcanvas-header {
+  background: #0f172a;
+  color: #fff;
+}
+
+.offcanvas-admin .offcanvas-body {
+  background: #1e293b;
+  padding: 0;
+}
+
+.offcanvas-admin .admin-nav-links .nav-link {
+  padding: 0.65rem 0.85rem;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+
+  body.admin-body aside.col-lg-2,
+  body.admin-body .admin-mobile-bar,
+  .offcanvas {
+    display: none !important;
+  }
+
+  body.admin-body .admin-main-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .invoice-print .card {
+    box-shadow: none !important;
+    border: 1px solid #dee2e6 !important;
+  }
+
+  .invoice-print .table {
+    --bs-table-bg: transparent;
+  }
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}

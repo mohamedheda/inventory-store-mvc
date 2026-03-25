@@ -1,0 +1,64 @@
+@model IReadOnlyList<inventory.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="page-header mb-4">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+            <h1 class="h2 fw-bold mb-1">Products</h1>
+            <p class="text-muted mb-0 small">Prices, stock levels, and catalog placement.</p>
+        </div>
+        <a class="btn btn-primary" asp-area="Admin" asp-controller="Products" asp-action="Create">Create</a>
+    </div>
+</div>
+
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger" role="alert">@err</div>
+}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th class="text-end">Price</th>
+                <th class="text-end">Stock</th>
+                <th>Catalog</th>
+                <th style="width: 240px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Name</td>
+                    <td>@p.Category?.Name</td>
+                    <td class="text-end">@p.Price.ToString("0.00")</td>
+                    <td class="text-end">@p.StockQuantity</td>
+                    <td>
+                        @if (p.IsDisplayed)
+                        {
+                            <span class="badge text-bg-success">Shown</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Hidden</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+                        <form asp-area="Admin" asp-controller="Products" asp-action="Delete" method="post" class="d-inline ms-2">
+                            <input type="hidden" name="id" value="@p.Id" />
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

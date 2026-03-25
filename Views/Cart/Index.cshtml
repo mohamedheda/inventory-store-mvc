@@ -1,0 +1,95 @@
+@model inventory.ViewModels.CartVM
+
+@{
+    ViewData["Title"] = "Your cart";
+}
+
+<div class="page-header">
+    <h1 class="page-title h2">Your cart</h1>
+    <p class="lead mb-0">Review items and quantities before checkout.</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+
+        @if (TempData["CartError"] is string cartError)
+        {
+            <div class="alert alert-danger">@cartError</div>
+        }
+
+        @if (Model.Lines.Count == 0)
+        {
+            <div class="alert alert-info">
+                Your cart is empty.
+                <a asp-controller="Catalog" asp-action="Index" class="alert-link">Browse catalog</a>.
+            </div>
+        }
+        else
+        {
+            <div class="list-group list-group-flush shadow-sm rounded-3 border-0">
+                @foreach (var line in Model.Lines)
+                {
+                    <div class="list-group-item py-4">
+                        <div class="d-flex justify-content-between gap-3">
+                            <div>
+                                <div class="fw-semibold">@line.Name</div>
+                                <div class="text-muted small">Unit price: @line.UnitPrice.ToString("0.00")</div>
+                                <div class="text-muted small">In stock: @line.StockQuantity</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-semibold">@line.LineTotal.ToString("0.00")</div>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 align-items-end mt-3">
+                            <div class="col-sm-5">
+                                <label class="form-label">Quantity</label>
+                                <form asp-controller="Cart" asp-action="Update" method="post" class="d-flex gap-2">
+                                    <input type="hidden" name="productId" value="@line.ProductId" />
+                                    <input name="quantity" type="number" min="0" max="@line.StockQuantity" value="@line.Quantity" class="form-control" />
+                                    <button class="btn btn-outline-primary" type="submit">Update</button>
+                                </form>
+                            </div>
+                            <div class="col-sm-3">
+                                <form asp-controller="Cart" asp-action="Remove" method="post">
+                                    <input type="hidden" name="productId" value="@line.ProductId" />
+                                    <button class="btn btn-outline-danger w-100" type="submit">Remove</button>
+                                </form>
+                            </div>
+                            <div class="col-sm-4 text-end">
+                                <span class="text-muted small">Subtotal: @line.LineTotal.ToString("0.00")</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="card border-0 shadow-sm sticky-lg-top" style="top: 1rem;">
+            <div class="card-body">
+                <h2 class="h5 fw-bold mb-3">Summary</h2>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Subtotal</span>
+                    <span>@Model.Subtotal.ToString("0.00")</span>
+                </div>
+                <div class="d-flex justify-content-between mt-2">
+                    <span class="text-muted">Tax</span>
+                    <span>@Model.Tax.ToString("0.00")</span>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-between">
+                    <span class="fw-semibold">Total</span>
+                    <span class="fw-semibold">@Model.Total.ToString("0.00")</span>
+                </div>
+                <div class="d-grid mt-3">
+                    <a class="btn btn-success @(Model.Lines.Count == 0 ? "disabled" : "")" asp-controller="Checkout" asp-action="Index">
+                        Checkout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

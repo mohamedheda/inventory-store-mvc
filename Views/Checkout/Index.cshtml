@@ -1,0 +1,103 @@
+@model inventory.ViewModels.CheckoutVM
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="page-header">
+    <h1 class="page-title h2">Checkout</h1>
+    <p class="lead mb-0">Confirm your shipping address and order summary.</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-7">
+
+        <form asp-controller="Checkout" asp-action="Index" method="post" class="card border-0 shadow-sm p-4">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label class="form-label">Shipping address</label>
+                @if (Model.Addresses.Count == 0)
+                {
+                    <div class="alert alert-warning">
+                        You don't have any saved addresses yet.
+                        <a asp-controller="Addresses" asp-action="Create" class="alert-link">Add one now</a>.
+                    </div>
+                }
+                else
+                {
+                    <select asp-for="SelectedAddressId" class="form-select">
+                        @foreach (var a in Model.Addresses)
+                        {
+                            <option value="@a.Id">
+                                @a.FullName - @a.City (@a.Country)
+                            </option>
+                        }
+                    </select>
+                }
+            </div>
+
+            <h5 class="fw-bold mt-4 mb-3">Order items</h5>
+
+            @if (Model.Items.Count == 0)
+            {
+                <div class="alert alert-info">Your cart is empty.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th class="text-end">Line total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>@item.Name</td>
+                                    <td>@item.Quantity</td>
+                                    <td class="text-end">@item.LineTotal.ToString("0.00")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <div class="d-flex gap-2 mt-4">
+                <a class="btn btn-outline-secondary" asp-controller="Cart" asp-action="Index">Back to cart</a>
+                <button class="btn btn-success ms-auto" type="submit" @(Model.Addresses.Count == 0 ? "disabled" : "")>Confirm checkout</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-5 mt-4 mt-lg-0">
+        <div class="card border-0 shadow-sm sticky-lg-top" style="top: 1rem;">
+            <div class="card-body">
+                <h2 class="h5 fw-bold mb-3">Summary</h2>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Subtotal</span>
+                    <span>@Model.Subtotal.ToString("0.00")</span>
+                </div>
+                <div class="d-flex justify-content-between mt-2">
+                    <span class="text-muted">Tax</span>
+                    <span>@Model.Tax.ToString("0.00")</span>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-between">
+                    <span class="fw-semibold">Total</span>
+                    <span class="fw-semibold">@Model.Total.ToString("0.00")</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

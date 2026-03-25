@@ -1,0 +1,13 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="identity-page identity-page-wide py-4 py-lg-5">
+    <div class="row justify-content-center g-0">
+        <div class="col-11 col-lg-10 col-xl-9">
+            @RenderBody()
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

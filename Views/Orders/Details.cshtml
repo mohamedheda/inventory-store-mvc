@@ -1,0 +1,76 @@
+@model inventory.ViewModels.OrderDetailsVM
+
+@{
+    ViewData["Title"] = $"Order #{Model.Order.Id}";
+}
+
+<div class="invoice-print">
+    <div class="d-none d-print-block border-bottom pb-3 mb-4">
+        <div class="fw-bold fs-4">Invoice</div>
+        <div class="text-muted">Order #@Model.Order.Id</div>
+        <div class="small text-muted mt-1">@Model.Order.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <h1 class="h3 fw-bold mb-0 d-print-none">Order #@Model.Order.Id</h1>
+        <button type="button" class="btn btn-outline-primary d-print-none" onclick="window.print()">Print invoice</button>
+    </div>
+
+<div class="row">
+    <div class="col-12">
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="text-muted">Created</div>
+                        <div class="fw-semibold">@Model.Order.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</div>
+                        <hr />
+                        <div class="text-muted">Status</div>
+                        <div class="fw-semibold">@Model.Order.Status</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="fw-semibold mb-1">Shipping address</div>
+                        <div class="text-muted">@Model.ShippingAddressText</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive mt-4">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th class="text-end">Unit price</th>
+                        <th class="text-end">Line total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Quantity</td>
+                            <td class="text-end">@item.UnitPrice.ToString("0.00")</td>
+                            <td class="text-end">@item.LineTotal.ToString("0.00")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-end mt-3">
+            <div class="text-muted">Subtotal: @Model.Order.SubtotalAmount.ToString("0.00")</div>
+            <div class="text-muted">Tax: @Model.Order.TaxAmount.ToString("0.00")</div>
+            <div class="fw-semibold fs-5">Total: @Model.Order.TotalAmount.ToString("0.00")</div>
+        </div>
+    </div>
+</div>
+</div>
+

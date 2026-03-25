@@ -1,0 +1,52 @@
+@model inventory.ViewModels.ProductDetailsVM
+
+@{
+    ViewData["Title"] = Model.Product.Name;
+}
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm overflow-hidden h-100">
+        @if (!string.IsNullOrWhiteSpace(Model.Product.ImageUrl))
+        {
+            <div class="ratio ratio-4x3 bg-light">
+                <img src="@Model.Product.ImageUrl" class="object-fit-contain" alt="@Model.Product.Name" />
+            </div>
+        }
+        else
+        {
+            <div class="ratio ratio-4x3 bg-light">
+                <div class="d-flex align-items-center justify-content-center bg-light">
+                    <span class="text-muted">No image</span>
+                </div>
+            </div>
+        }
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="page-header mb-3">
+            <p class="small text-uppercase text-muted fw-semibold mb-1">@Model.CategoryName</p>
+            <h1 class="page-title h2 mb-2">@Model.Product.Name</h1>
+        </div>
+        <div class="display-6 fw-semibold text-primary mb-2">@Model.Product.Price.ToString("0.00")</div>
+        <div class="text-muted small mb-4">
+            In stock: @Model.Product.StockQuantity
+            @if (Model.Product.StockQuantity <= 0)
+            {
+                <span class="badge text-bg-danger ms-2">Unavailable</span>
+            }
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Model.Product.Description))
+        {
+            <p>@Model.Product.Description</p>
+        }
+
+        <form asp-controller="Cart" asp-action="Add" method="post" class="mt-4 d-flex flex-wrap gap-2">
+            <input type="hidden" name="productId" value="@Model.Product.Id" />
+            <input type="hidden" name="quantity" value="1" />
+            <button class="btn btn-primary btn-lg" type="submit" disabled="@(Model.Product.StockQuantity <= 0)">Add to cart</button>
+            <a asp-controller="Catalog" asp-action="Index" class="btn btn-outline-secondary btn-lg">Back to catalog</a>
+        </form>
+    </div>
+</div>
+
